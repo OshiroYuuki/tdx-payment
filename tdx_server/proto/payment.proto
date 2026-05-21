@@ -1,0 +1,30 @@
+syntax = "proto3";
+package payment;
+
+service TdxPaymentNetwork {
+    rpc ProcessTransaction (TransactionRequest) returns (TransactionResponse);
+    rpc TriggerDailyExport (AdminRequest) returns (AdminResponse);
+}
+
+message TransactionRequest {
+    string merchant_id = 1;
+    string user_token = 2;
+    double amount = 3;
+    uint64 nonce = 4;
+    string user_signature = 5;
+    string pos_signature = 6;
+}
+
+message TransactionResponse {
+    uint64 nonce = 1;
+    string status = 2;
+    string tdx_quote = 3;
+}
+
+message AdminRequest {
+    string admin_key = 1;
+}
+
+message AdminResponse {
+    string message = 1;
+}
