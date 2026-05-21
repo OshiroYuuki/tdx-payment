@@ -1,0 +1,7 @@
+target/
+zkvm_exports/
+offline_inbox/
+offline_outbox/
+daily_ledger_export*.json
+seed.iso
+*.img
