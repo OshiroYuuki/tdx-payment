@@ -5,3 +5,4 @@ offline_outbox/
 daily_ledger_export*.json
 seed.iso
 *.img
+.claude/
